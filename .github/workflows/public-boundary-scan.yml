@@ -11,6 +11,9 @@ on:
   pull_request:
     paths:
       - "07-tools/**"
+      - "01-resources/**"
+      - "03-topic-maps/**"
+      - "README.md"
       - ".github/workflows/public-boundary-scan.yml"
   workflow_dispatch:
 
