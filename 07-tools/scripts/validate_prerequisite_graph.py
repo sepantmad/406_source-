@@ -16,20 +16,24 @@ FIELDS = [
 
 def read_csv(path):
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != FIELDS and path == GRAPH:
+            raise ValueError("prerequisite graph CSV columns do not match the specification")
+        return list(reader)
 
 
 def validate_rows(topics, edges):
     errors = []
     known = {row["topic_id"] for row in topics}
     seen = set()
-    graph_edges = []
+    verified_edges = []
     for line, edge in enumerate(edges, start=2):
         prerequisite = edge.get("prerequisite_topic_id", "").strip()
         dependent = edge.get("dependent_topic_id", "").strip()
         relation = edge.get("relationship_type", "").strip()
         evidence = edge.get("evidence_source", "").strip()
         status = edge.get("verification_status", "").strip()
+        notes = edge.get("notes", "").strip()
         key = (prerequisite, dependent)
         if not prerequisite or not dependent:
             errors.append(f"line {line}: both topic IDs are required")
@@ -46,13 +50,17 @@ def validate_rows(topics, edges):
             errors.append(f"line {line}: unsupported verification_status {status!r}")
         if status == "verified" and not evidence:
             errors.append(f"line {line}: verified edges require evidence_source")
-        if prerequisite in known and dependent in known:
-            graph_edges.append((prerequisite, dependent))
+        if status == "rejected" and not notes:
+            errors.append(f"line {line}: rejected edges require a rationale in notes")
+        # Only verified edges form the active dependency graph. Proposed and
+        # rejected rows are retained for review/audit, not learner planning.
+        if status == "verified" and prerequisite in known and dependent in known:
+            verified_edges.append((prerequisite, dependent))
 
     if not errors:
         from smart_study.graph import prerequisite_order
         try:
-            prerequisite_order(sorted(known), graph_edges)
+            prerequisite_order(sorted(known), verified_edges)
         except ValueError as exc:
             errors.append(str(exc))
     return errors
@@ -73,7 +81,11 @@ def validate(catalog_path=CATALOG, graph_path=GRAPH):
 
 
 def main():
-    errors = validate()
+    try:
+        errors = validate()
+    except (OSError, ValueError, csv.Error) as exc:
+        print(f"prerequisite graph: {exc}", file=sys.stderr)
+        return 1
     if errors:
         for error in errors:
             print(error, file=sys.stderr)
