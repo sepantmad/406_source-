@@ -1,17 +1,27 @@
 # Smart Study Execution Engine
 
-This public repository contains generic, reusable execution components and public learning resources only. It must not contain learner identity, private notes, conversation-derived memory, personal scores, individualized plans, or private source annotations.
+## Public execution plane
+This repository contains generic algorithms, public educational resources, command-line tools, and tests. It must never contain learner identity, private notes, personal scores, individualized schedules, conversation-derived memory, or private source annotations.
 
-## Components
-- Deterministic topic priority calculation.
-- Spaced-review interval helper.
-- Input validation and automated tests.
-- Planned: public-resource indexing, PDF text extraction, question-bank adapters, timed assessment tools, and generic error analytics.
+## Offline components
+- Priority score: weighted five-signal score from 0 to 5.
+- Review interval: deterministic spaced-retrieval helper.
+- Planner: time-budget allocation by topic priority.
+- Assessment: correct/incorrect/unanswered and net score.
+- Analytics: aggregate accuracy, mean duration, and generic error categories.
+- CLI: JSON over stdin/stdout; no network access and no persistence.
+
+## Local use
+From `07-tools`:
+```bash
+python -m unittest discover -s tests -v
+echo '{"correct":8,"incorrect":2,"unanswered":0,"penalty":0.25}' | python -m smart_study.cli assessment
+```
 
 ## Privacy boundary
-The private control plane owns personal context, decisions, and results. It may pass temporary, non-identifying structured inputs to these functions at runtime. Do not commit those inputs or outputs here.
+Personal context and records remain in the private control plane. Only transient, non-identifying inputs should be passed to the public functions. The CLI does not log or save input. Do not commit personal inputs or outputs.
 
-## Initial priority formula
+## Priority formula
 `0.30*exam_weight + 0.15*prerequisite_value + 0.25*weakness + 0.20*score_gain + 0.10*time_efficiency`
 
-Inputs use a 0–5 scale. This is a configurable starting heuristic, not a validated prediction of exam outcomes.
+All five signals use a 0–5 scale. This is a configurable heuristic, not a validated prediction model.
