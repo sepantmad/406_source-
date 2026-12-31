@@ -45,6 +45,7 @@
 - `03-topic-maps/official-lesson-index.csv`: ۳۳ درس از چهار کتاب عربی و دین و زندگی.
 - `03-topic-maps/curriculum-coverage.csv`: وضعیت پوشش هر ۲۰ PDF.
 - `03-topic-maps/topic-catalog.csv`: کاتالوگ یکپارچه ۱۰۵ موضوع با شناسه پایدار.
+- `03-topic-maps/topic-resource-map.csv`: نگاشت هر ۱۰۵ موضوع تأییدشده به کتاب منبع و صفحه فهرست PDF.
 - `03-topic-maps/visual-review-queue.csv`: صف بازبینی تصویری ۱۰۵ موضوع؛ هر ۱۰۵ عنوان تأیید شده‌اند.
 - `03-topic-maps/VISUAL-REVIEW-PROTOCOL.md`: روش ثبت شواهد و اصلاح عنوان‌ها.
 
