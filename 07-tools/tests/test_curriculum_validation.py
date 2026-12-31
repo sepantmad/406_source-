@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_curriculum_index import validate\nfrom scripts.build_visual_review_queue import build as build_review_queue
+from scripts.validate_curriculum_index import validate
+from scripts.build_visual_review_queue import build as build_review_queue
 
 
 def write_csv(path, headers, rows):
