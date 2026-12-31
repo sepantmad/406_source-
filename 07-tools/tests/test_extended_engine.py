@@ -3,6 +3,27 @@ import unittest
 from smart_study.analytics import summarize_attempts
 from smart_study.assessment import score_assessment
 from smart_study.planner import allocate_minutes
+from smart_study.graph import prerequisite_order
+
+
+class PrerequisiteGraphTests(unittest.TestCase):
+    def test_deterministic_prerequisite_order(self):
+        self.assertEqual(
+            prerequisite_order(
+                ["derivatives", "functions", "limits"],
+                [["functions", "limits"], ["limits", "derivatives"]],
+            ),
+            ["functions", "limits", "derivatives"],
+        )
+
+    def test_rejects_cycle(self):
+        with self.assertRaises(ValueError):
+            prerequisite_order(["a", "b"], [["a", "b"], ["b", "a"]])
+
+    def test_rejects_unknown_node(self):
+        with self.assertRaises(ValueError):
+            prerequisite_order(["a"], [["a", "missing"]])
+
 
 
 SIGNALS = {
