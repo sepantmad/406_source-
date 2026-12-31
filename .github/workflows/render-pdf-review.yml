@@ -1,0 +1,42 @@
+name: Render PDF visual review pages
+
+on:
+  push:
+    paths:
+      - "01-resources/pdf-toc-coverage.csv"
+      - "C*.pdf"
+      - "07-tools/scripts/render_toc_review_pages.py"
+      - ".github/workflows/render-pdf-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-visual-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-review-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install PDF renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Render review pages
+        run: |
+          python 07-tools/scripts/render_toc_review_pages.py
+
+      - name: Upload review images
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-visual-review-pages
+          path: visual-review-pages/*.jpg
+          if-no-files-found: error
+          retention-days: 7
