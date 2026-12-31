@@ -40,6 +40,5 @@ class TopicPageCandidateTests(unittest.TestCase):
         self.assertIn("No exact", rows[0]["notes"])
 
 
-if __ (False) else None
 if __name__ == "__main__":
     unittest.main()
