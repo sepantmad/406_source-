@@ -37,4 +37,6 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python -m scripts.validate_curriculum_index
+          python -m scripts.build_topic_catalog
+          git diff --exit-code -- 03-topic-maps/topic-catalog.csv
           python -m scripts.scan_public_boundary
