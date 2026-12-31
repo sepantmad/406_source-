@@ -31,7 +31,8 @@ def clean(value: str, limit: int | None = None) -> str:
 
 
 def has_toc_marker(value: str) -> bool:
-    normalized = (value or "").replace("\u200c", " ").lower()
+    normalized = (value or "").replace("\u200c", " ").replace("\u0640", " ").lower()
+    normalized = re.sub(r"[\u064b-\u065f\u0670]", "", normalized)
     return any(marker in normalized for marker in TOC_MARKERS)
 
 
