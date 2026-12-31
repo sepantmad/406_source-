@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "07-tools/**"
+      - "01-resources/**"
+      - "03-topic-maps/**"
       - ".github/workflows/test-smart-study.yml"
   pull_request:
     paths:
       - "07-tools/**"
+      - "01-resources/**"
+      - "03-topic-maps/**"
       - ".github/workflows/test-smart-study.yml"
   workflow_dispatch:
 
@@ -33,3 +37,4 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python -m scripts.validate_curriculum_index
+          python -m scripts.scan_public_boundary
