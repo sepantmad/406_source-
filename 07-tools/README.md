@@ -42,3 +42,30 @@ echo '{"total_minutes":90,"topics":[{"id":"algebra","exam_weight":5,"prerequisit
 - تحلیل زمان و دسته‌بندی خطاها.
 
 امتیاز اولویت یک heuristic قابل تنظیم است و به‌تنهایی پیش‌بینی‌کنندهٔ نتیجهٔ کنکور نیست.
+
+## قرارداد ورودی CLI
+
+تمام دستورها یک شیء JSON از stdin می‌خوانند و نتیجه را به‌صورت JSON در stdout می‌نویسند. خطاهای ورودی با کد خروج ۲ به stderr گزارش می‌شوند.
+
+| دستور | فیلدهای اصلی ورودی |
+|---|---|
+| `priority` | پنج سیگنال امتیازدهی، هرکدام از ۰ تا ۵ |
+| `review` | `success_streak` عدد صحیح نامنفی و `confidence` بین ۰ و ۱ |
+| `assessment` | `correct`, `incorrect`, `unanswered` و اختیاری `penalty` |
+| `plan` | `topics`, `total_minutes` و اختیاری `minimum_block`, `block_size` |
+| `analytics` | آرایهٔ `attempts` با `correct`, `duration_seconds`, `error_category` |
+| `prerequisites` | `nodes` و `edges`؛ هر یال به‌شکل `[prerequisite, dependent]` |
+
+نمونهٔ مرور:
+
+```bash
+echo '{"success_streak":3,"confidence":0.9}' | python -m smart_study.cli review
+```
+
+نمونهٔ تحلیل:
+
+```bash
+echo '{"attempts":[{"correct":true,"duration_seconds":35,"error_category":null},{"correct":false,"duration_seconds":70,"error_category":"concept"}]}' | python -m smart_study.cli analytics
+```
+
+این رابط صرفاً محاسبه می‌کند؛ ورودی و خروجی را در فایل یا شبکه ذخیره نمی‌کند.
