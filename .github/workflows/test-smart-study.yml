@@ -1,0 +1,29 @@
+name: Smart Study Engine Tests
+
+on:
+  push:
+    paths:
+      - "07-tools/**"
+      - ".github/workflows/test-smart-study.yml"
+  pull_request:
+    paths:
+      - "07-tools/**"
+      - ".github/workflows/test-smart-study.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        working-directory: 07-tools
+        run: python -m unittest discover -s tests -v
