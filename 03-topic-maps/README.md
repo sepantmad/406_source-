@@ -53,6 +53,7 @@
 - `topic-catalog.csv`: کاتالوگ یکپارچه موضوع‌ها با شناسه پایدار.
 - `visual-review-queue.csv`: صف موارد نیازمند بازبینی.
 - `VISUAL-REVIEW-PROTOCOL.md`: پروتکل ثبت شواهد و تأیید.
+- `topic-resource-map.csv`: نگاشت ۱۰۵ موضوع تأییدشده به کتاب منبع و صفحه فهرست PDF.
 - `topic-resource-map.template.csv`: قالب اتصال مباحث به منابع.
 - `prerequisite-graph.template.csv`: قالب ثبت پیش‌نیازها همراه با شواهد.
 - `prerequisite-graph.csv`: دادهٔ واقعی روابط؛ فعلاً فقط سرستون و بدون رابطهٔ حدسی.
