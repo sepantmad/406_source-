@@ -55,6 +55,8 @@
 - `VISUAL-REVIEW-PROTOCOL.md`: پروتکل ثبت شواهد و تأیید.
 - `topic-resource-map.template.csv`: قالب اتصال مباحث به منابع.
 - `prerequisite-graph.template.csv`: قالب ثبت پیش‌نیازها همراه با شواهد.
+- `prerequisite-graph.csv`: دادهٔ واقعی روابط؛ فعلاً فقط سرستون و بدون رابطهٔ حدسی.
+- `PREREQUISITE-GRAPH-SPEC.md`: قرارداد شواهد، وضعیت‌ها و اعتبارسنجی روابط.
 - `COVERAGE-AND-VERIFICATION.md`: شکاف‌ها و مراحل تکمیل فهرست.
 
 تسلط، نمره، اولویت شخصی و برنامه مطالعه فقط در مخزن خصوصی درس ثبت می‌شوند.
