@@ -14,8 +14,8 @@
 1. Complete the visual verification phase; all 105 indexed records are now verified.
 2. Complete page-range validation and distinguish PDF source pages from printed textbook start pages.
 3. Transcribe lesson titles for Persian books only if the study system needs lesson-level granularity; chapter-level coverage is currently indexed.
-4. Build topic-to-resource mappings now that titles are verified; add page ranges only where source evidence is available.
-5. Add prerequisite edges only when supported by curriculum structure or explicit educational rationale.
+4. Completed: `topic-resource-map.csv` now maps all 105 verified topics to their source textbooks and TOC pages. Printed start pages are retained in notes; PDF body ranges remain a separate validation task.
+5. Add prerequisite edges only when supported by explicit textbook explanations, official curriculum statements, or reviewed educational evidence; sequence alone is insufficient.
 
 ## Verification states
 - `not_indexed`: no chapter or lesson records exist yet.
