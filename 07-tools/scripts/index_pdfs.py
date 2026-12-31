@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Extract minimal, non-personal catalog metadata from repository PDFs."""
+# Generated index output contains metadata only, never personal study records.
 from __future__ import annotations
 
 import csv
