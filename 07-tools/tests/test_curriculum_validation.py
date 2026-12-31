@@ -1,0 +1,48 @@
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.validate_curriculum_index import validate
+
+
+def write_csv(path, headers, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=headers)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+class CurriculumValidationTests(unittest.TestCase):
+    def make_fixture(self, root):
+        write_csv(root / "01-resources/resource-index.csv",
+                  ["filename"], [{"filename": "book.pdf"}])
+        write_csv(root / "03-topic-maps/curriculum-coverage.csv",
+                  ["filename", "index_type", "indexed_records"],
+                  [{"filename": "book.pdf", "index_type": "chapter", "indexed_records": "1"}])
+        write_csv(root / "03-topic-maps/official-chapter-index.csv",
+                  ["source_pdf", "chapter_number", "verification_status"],
+                  [{"source_pdf": "book.pdf", "chapter_number": "1",
+                    "verification_status": "needs_review"}])
+        write_csv(root / "03-topic-maps/official-lesson-index.csv",
+                  ["source_pdf", "unit_number", "verification_status"], [])
+
+    def test_consistent_indexes_pass(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.make_fixture(root)
+            self.assertEqual(validate(root), [])
+
+    def test_coverage_count_mismatch_is_reported(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.make_fixture(root)
+            write_csv(root / "03-topic-maps/curriculum-coverage.csv",
+                      ["filename", "index_type", "indexed_records"],
+                      [{"filename": "book.pdf", "index_type": "chapter", "indexed_records": "2"}])
+            self.assertTrue(any("count mismatch" in e for e in validate(root)))
+
+
+if __name__ == "__main__":
+    unittest.main()
