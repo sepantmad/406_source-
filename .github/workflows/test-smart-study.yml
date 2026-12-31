@@ -43,4 +43,5 @@ jobs:
           python -m scripts.build_visual_review_queue
           git diff --exit-code -- 03-topic-maps/visual-review-queue.csv
           python -m scripts.validate_prerequisite_graph
+          python -m scripts.validate_prerequisite_evidence
           python -m scripts.scan_public_boundary
