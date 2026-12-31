@@ -50,7 +50,7 @@ def main():
         "verification_status", "prerequisites_status",
     ]
     with OUTPUT.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, quoting=csv.QUOTE_ALL, lineterminator="\\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Generated {len(rows)} topic records at {OUTPUT.relative_to(ROOT)}")
