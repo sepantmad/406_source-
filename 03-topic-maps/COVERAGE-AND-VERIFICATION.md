@@ -2,19 +2,18 @@
 
 ## Snapshot
 - Public PDF inventory: 20 textbooks.
-- Chapter index: 60 rows across 15 books.
+- Chapter index: 68 rows across 16 books.
 - Separate lesson index: 33 rows across 4 books (Arabic grades 11/12 and Religious Studies grades 11/12).
-- Coverage represented in an index: 19 of 20 books.
-- Missing index: grade 12 Persian (`C112201.pdf`).
-- All transcribed chapter and lesson titles remain pending visual verification.
+- Coverage represented in an index: 20 of 20 books.
+- All 68 chapter titles and 33 lesson titles remain pending visual verification.
 
 ## Source of truth
-`curriculum-coverage.csv` is a derived inventory cross-check between the resource index and chapter/lesson indexes. It does not claim OCR output is authoritative. Counts are current at the time of this commit and should be regenerated after index changes.
+`curriculum-coverage.csv` is a derived inventory cross-check between the resource index and the chapter/lesson indexes. The grade 12 Persian chapter titles were transcribed from the extracted table of contents on PDF pages 5–6. OCR output is not authoritative and does not count as visual verification.
 
 ## Required completion sequence
-1. Extract the grade 12 Persian table of contents and transcribe its chapter titles.
-2. Visually verify all 60 chapter titles and 33 lesson titles against the source PDF page images.
-3. Verify exact official page ranges only when directly visible in the source.
+1. Visually verify all 68 chapter titles and 33 lesson titles against the source PDF page images.
+2. Verify exact official page ranges only when directly visible in the source.
+3. Transcribe lesson titles for Persian books only if the study system needs lesson-level granularity; chapter-level coverage is currently indexed.
 4. Build topic-to-resource mappings after titles and page ranges are verified.
 5. Add prerequisite edges only when supported by curriculum structure or explicit educational rationale.
 
