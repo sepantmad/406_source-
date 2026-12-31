@@ -10,7 +10,6 @@ import csv
 import re
 from pathlib import Path
 
-from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "03-topic-maps/prerequisite-evidence-candidates.csv"
@@ -52,6 +51,9 @@ def find_evidence(text: str):
 
 
 def scan_pdf(path: Path):
+    """Read one PDF; import the optional parser only for the scanning command."""
+    from pypdf import PdfReader
+
     rows = []
     reader = PdfReader(str(path), strict=False)
     for page_number, page in enumerate(reader.pages, start=1):
