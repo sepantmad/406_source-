@@ -43,7 +43,7 @@ def main():
         topics = list(csv.DictReader(handle))
     rows = build(topics)
     with OUTPUT.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS, quoting=csv.QUOTE_ALL, lineterminator="\\n")
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, quoting=csv.QUOTE_ALL, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Generated {len(rows)} visual-review tasks")
