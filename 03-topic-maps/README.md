@@ -6,34 +6,44 @@
 - نام‌گذاری روشن و ثابت باشد.
 - تاریخ و منبع اطلاعات مهم ثبت شود.
 - اطلاعات خصوصی وارد مخزن عمومی نشود.
-
+- عنوان یا زیرفصل ناموجود هرگز از روی حدس تکمیل نشود.
 
 ## وضعیت فعلی
 
-- عنوان و پایه ۲۰ کتاب از متن جلد شناسایی شده است.
-- فهرست اولیهٔ فصل‌ها از صفحات فهرست استخراج و در `official-chapter-index.csv` ثبت شده است؛ زیرفصل‌ها هنوز کامل استخراج و بازبینی تصویری نشده‌اند.
-- هیچ رابطه پیش‌نیازی یا وزن کنکوری بدون منبع معتبر ثبت نمی‌شود.
+- ۲۰ کتاب از متن جلد شناسایی شده‌اند.
+- `official-chapter-index.csv` فقط یک فهرست اولیه از عنوان فصل‌هاست و کامل یا تأییدشده محسوب نمی‌شود.
+- شمار ۵۲ ردیف فعلی، تعداد واقعی فصل‌های ۲۰ کتاب نیست؛ تعدادی کتاب و فصل در نسخه فعلی ناقص یا غایب‌اند.
+- اسکریپت استخراج بازطراحی شده تا صفحه فهرست و چند صفحه پیرامونی آن را با متن بلندتر حفظ کند.
+- `../01-resources/pdf-toc-candidates.csv` متن صفحه‌های منتخب برای بازبینی را نگه می‌دارد.
+- `../01-resources/pdf-toc-coverage.csv` نشان می‌دهد برای هر PDF صفحه فهرست پیدا شده یا به بازبینی دستی نیاز است.
+- همه خروجی‌های ماشینی با وضعیت نیازمند بازبینی باقی می‌مانند؛ استخراج متن به‌تنهایی تأیید تصویری نیست.
 
-## قالب هر نقشه
+## ساختار هدف
 
-هر نقشه باید حداقل شامل این فیلدها باشد:
+نقشه نهایی باید سلسله‌مراتبی و مبتنی بر منبع باشد:
 
-1. شناسه کتاب و عنوان دقیق
+1. کتاب و نسخه
 2. فصل
-3. درس یا بخش
-4. زیربخش / مفهوم
-5. صفحه شروع و پایان در PDF
-6. پیش‌نیازها، فقط در صورت وجود شواهد
-7. منبع و نسخه کتاب
-8. وضعیت بازبینی: `machine_extracted`, `verified`, یا `needs_review`
+3. درس / گفتار / بخش
+4. زیربخش
+5. مفهوم یا مهارت آموزشی
+6. صفحه شروع و پایان در PDF و صفحه چاپی، در صورت قابل تشخیص بودن
+7. پیش‌نیازها، فقط با شواهد
+8. وضعیت بازبینی و مرجع دقیق
 
-استخراج ماشینی فقط پیشنهاد اولیه تولید می‌کند. قبل از استفاده در برنامه‌ریزی، سرفصل‌ها باید با فهرست خود کتاب تطبیق داده شوند.
+## روند اعتبارسنجی
 
+1. ابتدا صفحات فهرست و ادامه آن از هر ۲۰ PDF استخراج می‌شوند.
+2. فصل‌ها و بخش‌ها از متن استخراج‌شده به‌صورت کاندید ثبت می‌شوند.
+3. عنوان‌ها و ترتیب آن‌ها باید با تصویر صفحه فهرست یا متن واضح خود کتاب تطبیق داده شوند.
+4. سپس صفحات آغاز و پایان هر فصل/بخش از متن کتاب تعیین می‌شود.
+5. فقط پس از بازبینی، وضعیت عنوان می‌تواند به `verified` تغییر کند.
+6. نقشه مباحث و پیش‌نیازها بعد از تکمیل ساختار رسمی ساخته می‌شوند.
 
-## Official textbook chapter index
+## فایل فهرست فصل‌ها
 
-- `official-chapter-index.csv` contains chapter titles transcribed from the extracted table-of-contents pages of the official PDFs.
-- Each row keeps the source PDF, grade, subject, chapter number, source PDF page, and review status. Titles are transcribed from extracted text and still require visual confirmation.
-- Only titles visible in the extracted source text are included. Missing chapters are not inferred; extracted titles are marked for visual review.
-- This is a chapter-level index, not yet a complete topic/subtopic map. Some TOC pages were truncated by the current extraction limit, and several geometry books need a fuller pass before their chapter lists can be called complete.
-- Do not use this index to infer personal mastery, exam priority, or a study schedule. Those belong in the private study repository and require learner-specific evidence.
+- `official-chapter-index.csv` فهرست موقت فصل‌هاست، نه مرجع کامل.
+- هر ردیف باید منبع PDF و صفحه منبع را حفظ کند.
+- موارد غایب نباید حدس زده شوند.
+- تا پیش از بازبینی، هیچ عنوانی برای برنامه‌ریزی شخصی یا وزن‌دهی کنکوری قابل اتکا نیست.
+- تسلط، نمره، اولویت شخصی و برنامه مطالعه فقط در مخزن خصوصی درس ثبت می‌شوند.
