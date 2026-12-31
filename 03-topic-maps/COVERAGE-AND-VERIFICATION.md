@@ -5,10 +5,10 @@
 - Chapter index: 71 rows across 16 books.
 - Separate lesson index: 33 rows across 4 books (Arabic grades 11/12 and Religious Studies grades 11/12).
 - Coverage represented in an index: 20 of 20 books.
-- 37 of 104 records are visually verified (19 grade 10 chapters, 8 grade 11 Persian chapters, 8 grade 12 Persian chapters, and 2 grade 11 physics chapters); 67 remain pending visual verification.
+- 43 of 104 records are visually verified (19 grade 10 chapters, 8 grade 11 Persian chapters, 8 grade 12 Persian chapters, 2 grade 11 physics chapters, 3 grade 11 chemistry chapters, and 3 grade 11 geometry chapters); 61 remain pending visual verification.
 
 ## Source of truth
-`curriculum-coverage.csv` is a derived inventory cross-check between the resource index and the chapter/lesson indexes. The grade 12 Persian chapter titles were transcribed from the extracted table of contents on PDF pages 5–6; grade 11 physics chapter titles and printed start pages were visually checked on PDF pages 5–6. OCR output is not authoritative and does not count as visual verification.
+`curriculum-coverage.csv` is a derived inventory cross-check between the resource index and the chapter/lesson indexes. The grade 12 Persian chapter titles were transcribed from the extracted table of contents on PDF pages 5–6; grade 11 physics chapter titles and printed start pages were visually checked on PDF pages 5–6. Grade 11 chemistry chapter titles were checked on PDF page 5, and grade 11 geometry chapter titles were corrected and checked on PDF page 5. OCR output is not authoritative and does not count as visual verification.
 
 ## Required completion sequence
 1. Visually verify the remaining 34 chapter titles and 33 lesson titles against the source PDF page images.
