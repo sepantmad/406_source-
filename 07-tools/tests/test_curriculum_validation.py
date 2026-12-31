@@ -46,22 +46,32 @@ class CurriculumValidationTests(unittest.TestCase):
 
     def test_review_queue_is_pending_and_preserves_source_status(self):
         rows = build_review_queue([{
-            "topic_id": "book-CH01",
-            "source_pdf": "book.pdf",
-            "source_pdf_page": "5",
-            "topic_title": "فصل اول",
+            "topic_id": "book-CH01", "source_pdf": "book.pdf",
+            "source_pdf_page": "5", "topic_title": "فصل اول",
             "verification_status": "needs_visual_review",
         }])
         self.assertEqual(rows[0]["review_result"], "pending")
         self.assertEqual(rows[0]["reviewed_by"], "")
         self.assertEqual(rows[0]["current_verification_status"], "needs_visual_review")
 
+    def test_review_queue_preserves_completed_review_for_stable_id(self):
+        rows = build_review_queue([{
+            "topic_id": "book-CH01", "source_pdf": "book.pdf",
+            "source_pdf_page": "5", "topic_title": "فصل اول",
+            "verification_status": "visually_verified",
+        }], [{
+            "topic_id": "book-CH01", "reviewed_by": "manual_visual_review",
+            "reviewed_at": "2026-12-31", "review_result": "verified",
+            "correction_notes": "TOC checked",
+        }])
+        self.assertEqual(rows[0]["review_result"], "verified")
+        self.assertEqual(rows[0]["reviewed_by"], "manual_visual_review")
+        self.assertEqual(rows[0]["correction_notes"], "TOC checked")
+
     def test_review_queue_rejects_duplicate_topic_ids(self):
         topic = {
-            "topic_id": "book-CH01",
-            "source_pdf": "book.pdf",
-            "topic_title": "فصل اول",
-            "verification_status": "needs_visual_review",
+            "topic_id": "book-CH01", "source_pdf": "book.pdf",
+            "topic_title": "فصل اول", "verification_status": "needs_visual_review",
         }
         with self.assertRaisesRegex(ValueError, "duplicate topic_id"):
             build_review_queue([topic, topic])
