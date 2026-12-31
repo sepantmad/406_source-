@@ -45,6 +45,10 @@ def validate_rows(rows, known_pdfs):
 
 
 def validate(queue_path=QUEUE, resource_root=ROOT):
+    # The PDF indexing workflow generates this artifact asynchronously. A fresh
+    # checkout may legitimately precede that workflow, so absence is not failure.
+    if not queue_path.exists():
+        return []
     with queue_path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != FIELDS:
@@ -64,6 +68,9 @@ def main():
         for error in errors:
             print(error, file=sys.stderr)
         return 1
+    if not QUEUE.exists():
+        print("Prerequisite evidence queue not generated yet; validation skipped.")
+        return 0
     print("Prerequisite evidence review queue validation passed.")
     return 0
 
