@@ -13,7 +13,7 @@ TECHNICAL_OUT = ROOT / "01-resources" / "pdf-technical-review.csv"
 TOC_OUT = ROOT / "01-resources" / "pdf-toc-candidates.csv"
 TOC_MARKERS = ("فهرست", "فهرست مطالب", "contents", "table of contents")
 STRUCTURE_MARKERS = ("فصل", "درس", "بخش", "گفتار", "واحد", "chapter", "lesson", "section")
-MAX_SCAN_PAGES = 35
+MAX_SCAN_PAGES = 45
 MAX_PAGE_TEXT = 4500
 
 
