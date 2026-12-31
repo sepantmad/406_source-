@@ -30,6 +30,14 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["net_score"], 7.5)
 
+    def test_prerequisite_command(self):
+        code, result = self.run_cli("prerequisites", {
+            "nodes": ["functions", "limits", "derivatives"],
+            "edges": [["functions", "limits"], ["limits", "derivatives"]],
+        })
+        self.assertEqual(code, 0)
+        self.assertEqual(result["order"], ["functions", "limits", "derivatives"])
+
     def test_invalid_input_returns_error_code(self):
         errors = io.StringIO()
         with patch("sys.stdin", io.StringIO('{"correct":-1,"incorrect":0,"unanswered":0}')):
