@@ -39,4 +39,6 @@ jobs:
           python -m scripts.validate_curriculum_index
           python -m scripts.build_topic_catalog
           git diff --exit-code -- 03-topic-maps/topic-catalog.csv
+          python -m scripts.build_visual_review_queue
+          git diff --exit-code -- 03-topic-maps/visual-review-queue.csv
           python -m scripts.scan_public_boundary
