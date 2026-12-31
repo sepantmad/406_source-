@@ -30,4 +30,6 @@ jobs:
           python-version: "3.12"
       - name: Run unit tests
         working-directory: 07-tools
-        run: |\n          python -m unittest discover -s tests -v\n          python -m scripts.validate_curriculum_index
+        run: |
+          python -m unittest discover -s tests -v
+          python -m scripts.validate_curriculum_index
