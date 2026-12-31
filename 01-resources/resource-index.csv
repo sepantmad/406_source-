@@ -1,21 +1,21 @@
-filename,bytes,github_blob_sha,title,subject,grade,metadata_status
-C110209.pdf,13270934,d1f08ced1c8a82e925d5dd85ab00882bf39b34fa,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C110210.pdf,6891839,5f1f9cb10b965bc278e27cd1832a3d25ce09e676,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C110211.pdf,7823669,a425a8423b7eeee038189b26ee9ed61425fd1858,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C110213.pdf,5541077,8b6f68eb7d66b9759c8d2ee6ad9f3e32109cd3a5,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111201.pdf,7825774,0d4150620e62a89b8f8488eff3c52718539f1c06,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111204.pdf,19331131,053d19dc21710bdab7a5b0a45325d0ced1c9a0a2,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111206.pdf,21873682,4ed821e874c28498456bec028de81c67a65eb866,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111209.pdf,21167675,350dcca8e6bd5231581285cda6084c5628f44f1c,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111210.pdf,7867938,9968ab79b93b4ae849cf1f819dc314f56c14ef97,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111213.pdf,4549961,9c7cd4ef11ddd5caef3c88ffb42063b48273bff2,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111214.pdf,15028977,99d27491d50258dc2eaad64bf88e3c64395423a8,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C111215.pdf,4994509,532e4b02b85d7220add6141e028755aeb80467ff,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112201.pdf,8399357,7a31cac8474c16dab4646a0d6c89b2400a4f0269,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112204.pdf,17230833,7891e403c7848c18a3ab5b9466e7f1db613ce878,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112206.pdf,6059457,e7d514298436388dc35f92520e423299343bbe4f,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112209.pdf,12821822,a888300c268a0326d613946cefcc8ab94e9f557a,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112210.pdf,6806560,bb6969eca26d33ed09f8ec39eb400ed67001c4a6,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112213.pdf,3321217,3e5b7c9108e3d8cf1b6460b5459abde2d9e818fb,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112214.pdf,5812314,f9e4c415dc51f79aaf50c87f1be8ac4456fe043c,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
-C112215.pdf,13215714,1676d44f57a46399d9d422a42745cd8026a01988,UNKNOWN,UNKNOWN,UNKNOWN,needs_content_review
+filename,bytes,github_blob_sha,title,subject,grade,metadata_status,evidence
+C110209.pdf,13270934,d1f08ced1c8a82e925d5dd85ab00882bf39b34fa,فیزیک,فیزیک,دهم,cover_text_verified,PDF cover text extracted with pypdf
+C110210.pdf,6891839,5f1f9cb10b965bc278e27cd1832a3d25ce09e676,شیمی,شیمی,دهم,cover_text_verified,PDF cover text extracted with pypdf
+C110211.pdf,7823669,a425a8423b7eeee038189b26ee9ed61425fd1858,ریاضی,ریاضی,دهم,cover_text_verified,PDF cover text extracted with pypdf
+C110213.pdf,5541077,8b6f68eb7d66b9759c8d2ee6ad9f3e32109cd3a5,هندسه,هندسه,دهم,cover_text_verified,PDF cover text extracted with pypdf
+C111201.pdf,7825774,0d4150620e62a89b8f8488eff3c52718539f1c06,فارسی,فارسی,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111204.pdf,19331131,053d19dc21710bdab7a5b0a45325d0ced1c9a0a2,دین و زندگی,دین و زندگی,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111206.pdf,21873682,4ed821e874c28498456bec028de81c67a65eb866,عربی، زبان قرآن,عربی,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111209.pdf,21167675,350dcca8e6bd5231581285cda6084c5628f44f1c,فیزیک,فیزیک,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111210.pdf,7867938,9968ab79b93b4ae849cf1f819dc314f56c14ef97,شیمی,شیمی,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111213.pdf,4549961,9c7cd4ef11ddd5caef3c88ffb42063b48273bff2,هندسه,هندسه,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111214.pdf,15028977,99d27491d50258dc2eaad64bf88e3c64395423a8,حسابان (۱),حسابان,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C111215.pdf,4994509,532e4b02b85d7220add6141e028755aeb80467ff,آمار و احتمال,آمار و احتمال,یازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112201.pdf,8399357,7a31cac8474c16dab4646a0d6c89b2400a4f0269,فارسی,فارسی,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112204.pdf,17230833,7891e403c7848c18a3ab5b9466e7f1db613ce878,دین و زندگی (۳),دین و زندگی,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112206.pdf,6059457,e7d514298436388dc35f92520e423299343bbe4f,عربی، زبان قرآن (۳),عربی,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112209.pdf,12821822,a888300c268a0326d613946cefcc8ab94e9f557a,فیزیک (۳),فیزیک,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112210.pdf,6806560,bb6969eca26d33ed09f8ec39eb400ed67001c4a6,شیمی (۳),شیمی,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112213.pdf,3321217,3e5b7c9108e3d8cf1b6460b5459abde2d9e818fb,هندسه (۳),هندسه,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112214.pdf,5812314,f9e4c415dc51f79aaf50c87f1be8ac4456fe043c,حسابان (۲),حسابان,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
+C112215.pdf,13215714,1676d44f57a46399d9d422a42745cd8026a01988,ریاضیات گسسته,ریاضیات گسسته,دوازدهم,cover_text_verified,PDF cover text extracted with pypdf
