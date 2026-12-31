@@ -12,6 +12,7 @@ from smart_study import (
     priority_score,
     score_assessment,
     summarize_attempts,
+    prerequisite_order,
 )
 
 
@@ -31,6 +32,8 @@ def execute(command, payload):
         )}
     if command == "analytics":
         return summarize_attempts(payload["attempts"])
+    if command == "prerequisites":
+        return {"order": prerequisite_order(payload["nodes"], payload["edges"])}
     raise ValueError("unknown command")
 
 
