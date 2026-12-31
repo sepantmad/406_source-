@@ -9,7 +9,7 @@ This repository contains generic algorithms, public educational resources, comma
 - Planner: time-budget allocation by topic priority.
 - Assessment: correct/incorrect/unanswered and net score.
 - Analytics: aggregate accuracy, mean duration, and generic error categories.
-- CLI: JSON over stdin/stdout; no network access and no persistence.
+- Prerequisite graph: deterministic topological ordering and cycle detection; it never invents curriculum edges.\n- CLI: JSON over stdin/stdout; no network access and no persistence.
 
 ## Local use
 From `07-tools`:
