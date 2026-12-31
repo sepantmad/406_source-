@@ -1,4 +1,4 @@
-"""Build a deterministic manual visual-review queue from the public topic catalog."""
+"""Build a deterministic visual-review queue while preserving completed reviews."""
 import csv
 from pathlib import Path
 
@@ -13,8 +13,16 @@ FIELDS = [
 ]
 
 
-def build(topics):
-    """Return one pending review task per topic, without inventing review data."""
+def read_rows(path):
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def build(topics, previous_reviews=()):
+    """Preserve review decisions for stable IDs; new topics start pending."""
+    previous = {row["topic_id"]: row for row in previous_reviews if row.get("topic_id")}
     rows = []
     seen = set()
     for topic in topics:
@@ -24,29 +32,30 @@ def build(topics):
         if topic_id in seen:
             raise ValueError(f"duplicate topic_id: {topic_id}")
         seen.add(topic_id)
+        old = previous.get(topic_id, {})
         rows.append({
             "topic_id": topic_id,
             "source_pdf": topic["source_pdf"],
             "source_pdf_page": topic.get("source_pdf_page", ""),
             "topic_title": topic["topic_title"],
             "current_verification_status": topic["verification_status"],
-            "reviewed_by": "",
-            "reviewed_at": "",
-            "review_result": "pending",
-            "correction_notes": "",
+            "reviewed_by": old.get("reviewed_by", ""),
+            "reviewed_at": old.get("reviewed_at", ""),
+            "review_result": old.get("review_result", "pending"),
+            "correction_notes": old.get("correction_notes", ""),
         })
     return rows
 
 
 def main():
-    with SOURCE.open("r", encoding="utf-8-sig", newline="") as handle:
-        topics = list(csv.DictReader(handle))
-    rows = build(topics)
+    topics = read_rows(SOURCE)
+    previous = read_rows(OUTPUT)
+    rows = build(topics, previous)
     with OUTPUT.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS, quoting=csv.QUOTE_ALL, lineterminator="\n")
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, quoting=csv.QUOTE_ALL, lineterminator="\\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Generated {len(rows)} visual-review tasks")
+    print(f"Generated {len(rows)} visual-review tasks; preserved prior decisions for matching IDs.")
 
 
 if __name__ == "__main__":
