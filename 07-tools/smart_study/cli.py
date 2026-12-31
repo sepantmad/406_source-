@@ -38,7 +38,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Offline Smart Study calculator")
     parser.add_argument(
         "command",
-        choices=("priority", "review", "assessment", "plan", "analytics"),
+        choices=("priority", "review", "assessment", "plan", "analytics", "prerequisites"),
     )
     args = parser.parse_args(argv)
     try:
