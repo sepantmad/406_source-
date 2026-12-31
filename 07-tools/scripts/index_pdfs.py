@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import re
+import unicodedata
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -22,7 +23,7 @@ MAX_SCAN_PAGES = 60
 TOC_CONTEXT_AFTER = 7
 FALLBACK_EARLY_PAGES = 20
 MAX_PAGE_TEXT = 18000
-TOC_MARKERS = ("فهرست", "فهرست مطالب", "contents", "table of contents")
+TOC_MARKERS = ("فهرست", "فهرستمطالب", "الفهرس", "المحتويات", "contents", "tableofcontents")
 
 
 def clean(value: str, limit: int | None = None) -> str:
@@ -30,9 +31,21 @@ def clean(value: str, limit: int | None = None) -> str:
     return value if limit is None else value[:limit]
 
 
+def normalize_toc_text(value: str) -> str:
+    # Persian and Arabic contents pages use tatweel, combining marks,
+    # zero-width characters, and multiple spellings of the contents heading.
+    value = unicodedata.normalize("NFKC", value or "").lower()
+    value = value.replace("\u0640", "")
+    value = re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff]", "", value)
+    value = "".join(
+        char for char in value
+        if unicodedata.category(char) not in {"Mn", "Me"}
+    )
+    return re.sub(r"[^a-z\u0600-\u06ff]+", "", value)
+
+
 def has_toc_marker(value: str) -> bool:
-    normalized = (value or "").replace("\u200c", " ").replace("\u0640", " ").lower()
-    normalized = re.sub(r"[\u064b-\u065f\u0670]", "", normalized)
+    normalized = normalize_toc_text(value)
     return any(marker in normalized for marker in TOC_MARKERS)
 
 
