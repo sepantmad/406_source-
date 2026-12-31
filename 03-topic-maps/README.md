@@ -11,7 +11,7 @@
 ## وضعیت فعلی
 
 - عنوان و پایه ۲۰ کتاب از متن جلد شناسایی شده است.
-- فهرست فصل‌ها و زیربخش‌ها هنوز استخراج و بازبینی نشده‌اند.
+- فهرست اولیهٔ فصل‌ها از صفحات فهرست استخراج و در `official-chapter-index.csv` ثبت شده است؛ زیرفصل‌ها هنوز کامل استخراج و بازبینی تصویری نشده‌اند.
 - هیچ رابطه پیش‌نیازی یا وزن کنکوری بدون منبع معتبر ثبت نمی‌شود.
 
 ## قالب هر نقشه
@@ -33,7 +33,7 @@
 ## Official textbook chapter index
 
 - `official-chapter-index.csv` contains chapter titles transcribed from the extracted table-of-contents pages of the official PDFs.
-- Each row keeps the source PDF, grade, subject, chapter number, source PDF page, and verification status.
-- Only titles visible in the extracted source text are included. Missing chapters are not inferred.
+- Each row keeps the source PDF, grade, subject, chapter number, source PDF page, and review status. Titles are transcribed from extracted text and still require visual confirmation.
+- Only titles visible in the extracted source text are included. Missing chapters are not inferred; extracted titles are marked for visual review.
 - This is a chapter-level index, not yet a complete topic/subtopic map. Some TOC pages were truncated by the current extraction limit, and several geometry books need a fuller pass before their chapter lists can be called complete.
 - Do not use this index to infer personal mastery, exam priority, or a study schedule. Those belong in the private study repository and require learner-specific evidence.
