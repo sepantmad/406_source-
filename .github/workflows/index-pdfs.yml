@@ -5,6 +5,8 @@ on:
     paths:
       - "*.pdf"
       - "07-tools/scripts/index_pdfs.py"
+      - "07-tools/scripts/extract_topic_page_candidates.py"
+      - "03-topic-maps/topic-catalog.csv"
       - ".github/workflows/index-pdfs.yml"
   workflow_dispatch:
 
@@ -31,11 +33,13 @@ jobs:
         run: python 07-tools/scripts/index_pdfs.py
       - name: Scan explicit prerequisite references
         run: python 07-tools/scripts/scan_prerequisite_evidence.py
-      - name: Commit generated review file
+      - name: Extract topic body-page candidates
+        run: python 07-tools/scripts/extract_topic_page_candidates.py
+      - name: Commit generated review files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 01-resources/pdf-technical-review.csv 01-resources/pdf-toc-candidates.csv 01-resources/pdf-toc-coverage.csv 03-topic-maps/prerequisite-evidence-candidates.csv
+          git add 01-resources/pdf-technical-review.csv 01-resources/pdf-toc-candidates.csv 01-resources/pdf-toc-coverage.csv 03-topic-maps/prerequisite-evidence-candidates.csv 03-topic-maps/topic-page-candidates.csv
           if git diff --cached --quiet; then
             echo "No metadata changes."
           else
