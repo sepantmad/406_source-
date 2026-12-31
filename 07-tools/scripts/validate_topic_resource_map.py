@@ -68,6 +68,8 @@ def validate(root=ROOT):
                 errors.append(f"{topic_id}: verification status differs from review queue")
             if review.get("review_result") != "verified":
                 errors.append(f"{topic_id}: visual review is not complete")
+            elif row.get("verification_status") != VERIFIED:
+                errors.append(f"{topic_id}: verified review must have visually_verified status")
 
     return errors
 
