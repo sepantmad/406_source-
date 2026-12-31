@@ -19,7 +19,7 @@ def normalize(value):
     value = value.replace("\u200c", "").replace("\u200f", "").replace("\u0640", "")
     value = "".join(ch for ch in value if unicodedata.category(ch) != "Mn")
     value = value.translate(str.maketrans({"ي": "ی", "ك": "ک", "ۀ": "ه", "ة": "ه"}))
-    return re.sub(r"[^0-9a-zA-Z\u0600-\u06ff]+", "", value).lower()
+    return re.sub(r"[\W_]+", "", value, flags=re.UNICODE).lower()
 
 
 def read_catalog(path=CATALOG):
