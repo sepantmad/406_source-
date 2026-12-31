@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 01-resources/pdf-technical-review.csv 01-resources/pdf-toc-candidates.csv
+          git add 01-resources/pdf-technical-review.csv 01-resources/pdf-toc-candidates.csv 01-resources/pdf-toc-coverage.csv
           if git diff --cached --quiet; then
             echo "No metadata changes."
           else
