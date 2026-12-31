@@ -26,7 +26,7 @@ echo '{"exam_weight":5,"prerequisite_value":4,"weakness":5,"score_gain":4,"time_
 echo '{"total_minutes":90,"topics":[{"id":"algebra","exam_weight":5,"prerequisite_value":5,"weakness":4,"score_gain":5,"time_efficiency":3},{"id":"geometry","exam_weight":3,"prerequisite_value":2,"weakness":3,"score_gain":3,"time_efficiency":4}]}' | python -m smart_study.cli plan
 ```
 
-دستورهای CLI: `priority`, `review`, `assessment`, `plan`, `analytics`.
+دستورهای CLI: `priority`, `review`, `assessment`, `plan`, `analytics`, `prerequisites`. دستور `prerequisites` یک گراف ورودی را اعتبارسنجی و ترتیب پیش‌نیازها را محاسبه می‌کند؛ خودش هیچ رابطهٔ درسی را حدس نمی‌زند.
 
 ## حریم خصوصی
 - ورودی از stdin و خروجی به stdout است.
