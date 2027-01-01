@@ -44,4 +44,5 @@ jobs:
           git diff --exit-code -- 03-topic-maps/visual-review-queue.csv
           python -m scripts.validate_prerequisite_graph
           python -m scripts.validate_prerequisite_evidence
+          python -m scripts.validate_topic_page_candidates
           python -m scripts.scan_public_boundary
