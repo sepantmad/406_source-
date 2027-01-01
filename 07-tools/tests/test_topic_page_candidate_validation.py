@@ -16,7 +16,7 @@ class TopicPageCandidateValidationTests(unittest.TestCase):
         self.assertEqual(validate_rows([self.row], self.catalog, {"book.pdf"}), [])
 
     def test_rejects_missing_and_duplicate_topics(self):
-        duplicate = dict(self.row)
+        duplicate = dict(self.row, match_count="1")
         errors = validate_rows([self.row, duplicate], self.catalog, {"book.pdf"})
         self.assertTrue(any("duplicate topic_id" in error for error in errors))
         self.assertTrue(any("match_count" in error for error in errors))
