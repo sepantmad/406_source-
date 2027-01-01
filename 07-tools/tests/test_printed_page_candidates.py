@@ -18,9 +18,9 @@ class FakePage:
 class FakeReader:
     def __init__(self, _path):
         self.pages = [
-            FakePage("عنوان فصل\\n22\\nمتن"),
+            FakePage("عنوان فصل\n22\nمتن"),
             FakePage("در صفحه 22 این مفهوم را می‌خوانیم"),
-            FakePage("متن صفحه\\n٢٣"),
+            FakePage("متن صفحه\n٢٣"),
             FakePage("صفحه 24"),
         ]
 
@@ -53,9 +53,9 @@ class PrintedPageCandidateTests(unittest.TestCase):
 
 
     def test_matches_only_isolated_page_number(self):
-        self.assertTrue(page_has_isolated_number("عنوان فصل\\n22\\nمتن", 22))
+        self.assertTrue(page_has_isolated_number("عنوان فصل\n22\nمتن", 22))
         self.assertFalse(page_has_isolated_number("در صفحه 22 این مفهوم", 22))
-        self.assertTrue(page_has_isolated_number("صفحه\\n٢٣", 23))
+        self.assertTrue(page_has_isolated_number("صفحه\n٢٣", 23))
 
     def test_locates_candidate_pdf_pages_without_verifying_them(self):
         self.assertEqual(locate_page_anchors("ignored.pdf", 22, FakeReader), [1])
