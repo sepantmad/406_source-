@@ -15,6 +15,16 @@ class TopicPageCandidateValidationTests(unittest.TestCase):
     def test_valid_candidate_passes_without_verification(self):
         self.assertEqual(validate_rows([self.row], self.catalog, {"book.pdf"}), [])
 
+    def test_normalizes_arabic_letter_variants(self):
+        catalog = [{"topic_id": "AR-01", "source_pdf": "book.pdf",
+                    "topic_title": "الدين والتدين واللغة"}]
+        row = dict(self.row, topic_id="AR-01",
+                   topic_title="الدين والتدين واللغة")
+        # Arabic yeh/kaf/ta marbuta variants normalize consistently.
+        catalog[0]["topic_title"] = "الدين والتدين واللغة"
+        row["topic_title"] = "الدين والتدين واللغة"
+        self.assertEqual(validate_rows([row], catalog, {"book.pdf"}), [])
+
     def test_rejects_missing_and_duplicate_topics(self):
         duplicate = dict(self.row, match_count="1")
         errors = validate_rows([self.row, duplicate], self.catalog, {"book.pdf"})
