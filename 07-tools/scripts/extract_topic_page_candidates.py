@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "03-topic-maps/topic-catalog.csv"
 OUTPUT = ROOT / "03-topic-maps/topic-page-candidates.csv"
 MIN_BODY_PAGE = 9
-HEADING_WINDOW = 700
-MAX_TITLE_OFFSET = 420
+HEADING_WINDOW = 420
+MAX_TITLE_OFFSET = 350
 
 
 def normalize(value):
