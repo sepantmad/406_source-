@@ -43,11 +43,24 @@ def build_printed_page_map(chapter_rows, lesson_rows):
         if number is not None:
             key = (row.get("source_pdf", ""), "chapter", row.get("chapter_number", ""))
             result[key] = number
+    # Some lesson indexes store the printed start page directly in
+    # source_pdf_page. Use that fallback only when values are unique within
+    # the PDF; repeated values usually indicate that the column contains a
+    # shared TOC page instead of printed lesson starts.
+    grouped = {}
     for row in lesson_rows:
         number = extract_printed_start(row.get("notes", ""))
+        key = (row.get("source_pdf", ""), "lesson", row.get("unit_number", ""))
         if number is not None:
-            key = (row.get("source_pdf", ""), "lesson", row.get("unit_number", ""))
             result[key] = number
+        else:
+            grouped.setdefault(row.get("source_pdf", ""), []).append(row)
+    for filename, rows in grouped.items():
+        values = [row.get("source_pdf_page", "").strip() for row in rows]
+        if values and all(value.isdigit() for value in values) and len(set(values)) == len(values):
+            for row in rows:
+                key = (filename, "lesson", row.get("unit_number", ""))
+                result[key] = int(row["source_pdf_page"])
     return result
 
 
