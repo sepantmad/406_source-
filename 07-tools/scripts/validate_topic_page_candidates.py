@@ -17,9 +17,11 @@ FIELDS = [
 
 
 def normalize_title(value):
-    """Normalize Unicode and whitespace for cross-file title comparisons."""
-    value = unicodedata.normalize("NFC", value or "").replace("\u0640", "")
-    value = re.sub(r"[\u064b-\u065f\u0670]", "", value)
+    """Match the extractor's Persian/Arabic Unicode normalization."""
+    value = unicodedata.normalize("NFKC", value or "")
+    value = value.replace("\u200c", "").replace("\u200f", "").replace("\u0640", "")
+    value = "".join(ch for ch in value if unicodedata.category(ch) != "Mn")
+    value = value.translate(str.maketrans({"ي": "ی", "ك": "ک", "ۀ": "ه", "ة": "ه"}))
     return " ".join(value.split())
 
 
