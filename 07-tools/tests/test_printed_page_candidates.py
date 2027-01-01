@@ -39,6 +39,19 @@ class PrintedPageCandidateTests(unittest.TestCase):
         self.assertEqual(result[("a.pdf", "chapter", "2")], 22)
         self.assertEqual(result[("b.pdf", "lesson", "3")], 33)
 
+    def test_uses_unique_lesson_start_pages_but_ignores_repeated_toc_page(self):
+        lessons = [
+            {"source_pdf":"a.pdf","unit_number":"1","source_pdf_page":"6","notes":"TOC PDF page 5"},
+            {"source_pdf":"a.pdf","unit_number":"2","source_pdf_page":"18","notes":"TOC PDF page 5"},
+            {"source_pdf":"b.pdf","unit_number":"1","source_pdf_page":"5","notes":"TOC PDF page 5"},
+            {"source_pdf":"b.pdf","unit_number":"2","source_pdf_page":"5","notes":"TOC PDF page 5"},
+        ]
+        result = build_printed_page_map([], lessons)
+        self.assertEqual(result[("a.pdf","lesson","1")], 6)
+        self.assertEqual(result[("a.pdf","lesson","2")], 18)
+        self.assertNotIn(("b.pdf","lesson","1"), result)
+
+
     def test_matches_only_isolated_page_number(self):
         self.assertTrue(page_has_isolated_number("عنوان فصل\\n22\\nمتن", 22))
         self.assertFalse(page_has_isolated_number("در صفحه 22 این مفهوم", 22))
