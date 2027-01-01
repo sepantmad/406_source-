@@ -14,7 +14,7 @@ class FakeReader:
     def __init__(self, _path):
         self.pages = [FakePage("front matter") for _ in range(8)] + [
             FakePage("فصل اول حرکت بر خط راست"),
-            FakePage("متن درس و مثال که بعدتر عبارت حرکت بر خط راست را دارد"),
+            FakePage(("متن درس و مثال " * 40) + "حرکت بر خط راست"),
             FakePage("ادامه متن با عنوان حرکت بر خط راست در ابتدای بخش"),
         ]
 
@@ -36,7 +36,7 @@ class TopicPageCandidateTests(unittest.TestCase):
         class Reader:
             def __init__(self, _path):
                 self.pages = [FakePage("front") for _ in range(8)] + [
-                    FakePage("تمرین و مثال، سپس حرکت بر خط راست در میانه متن")
+                    FakePage(("تمرین و مثال، متن بدنه " * 30) + "حرکت بر خط راست در میانه متن")
                 ]
         topic = [{"topic_id":"X","source_pdf":"x.pdf","topic_title":"حرکت بر خط راست"}]
         rows, _ = locate_topics("ignored.pdf", topic, Reader)
