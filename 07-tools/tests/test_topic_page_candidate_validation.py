@@ -17,10 +17,10 @@ class TopicPageCandidateValidationTests(unittest.TestCase):
 
     def test_normalizes_arabic_letter_variants(self):
         catalog = [{"topic_id": "AR-01", "source_pdf": "book.pdf",
-                    "topic_title": "\\u0627\\u0644\\u062f\\u064a\\u0646"}]
+                    "topic_title": "الدين"}]
         row = dict(self.row, topic_id="AR-01",
-                   topic_title="\\u0627\\u0644\\u062f\\u06cc\\u0646")
-        # Arabic yeh and Persian yeh normalize to the same title.
+                   topic_title="الدین")
+        # Arabic yeh (ي) and Persian yeh (ی) normalize to the same title.
         self.assertEqual(validate_rows([row], catalog, {"book.pdf"}), [])
 
     def test_rejects_missing_and_duplicate_topics(self):
