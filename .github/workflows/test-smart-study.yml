@@ -45,4 +45,6 @@ jobs:
           python -m scripts.validate_prerequisite_graph
           python -m scripts.validate_prerequisite_evidence
           python -m scripts.validate_topic_page_candidates
+          python -m scripts.extract_printed_page_candidates
+          python -m scripts.validate_printed_page_candidates
           python -m scripts.scan_public_boundary
