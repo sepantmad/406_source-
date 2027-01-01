@@ -23,6 +23,13 @@ class TopicPageCandidateValidationTests(unittest.TestCase):
         # Arabic yeh (ي) and Persian yeh (ی) normalize to the same title.
         self.assertEqual(validate_rows([row], catalog, {"book.pdf"}), [])
 
+    def test_normalizes_punctuation_and_arabic_variants(self):
+        catalog = [{"topic_id": "AR-02", "source_pdf": "book.pdf",
+                    "topic_title": "مکة المکرمة و المدینة"}]
+        row = dict(self.row, topic_id="AR-02",
+                   topic_title="مکة، المکرمة و المدینة")
+        self.assertEqual(validate_rows([row], catalog, {"book.pdf"}), [])
+
     def test_rejects_missing_and_duplicate_topics(self):
         duplicate = dict(self.row, match_count="1")
         errors = validate_rows([self.row, duplicate], self.catalog, {"book.pdf"})
