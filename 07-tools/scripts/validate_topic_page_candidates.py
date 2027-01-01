@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+import re
+import unicodedata
 from pathlib import Path
 import sys
 
@@ -12,6 +14,13 @@ FIELDS = [
     "topic_id", "source_pdf", "topic_title", "candidate_start_pdf_pages",
     "match_count", "evidence_excerpt", "verification_status", "notes",
 ]
+
+
+def normalize_title(value):
+    """Normalize Unicode and whitespace for cross-file title comparisons."""
+    value = unicodedata.normalize("NFC", value or "").replace("\u0640", "")
+    value = re.sub(r"[\u064b-\u065f\u0670]", "", value)
+    return " ".join(value.split())
 
 
 def validate_rows(rows, catalog_rows, known_pdfs):
@@ -34,7 +43,7 @@ def validate_rows(rows, catalog_rows, known_pdfs):
             errors.append(f"line {line}: unknown source PDF {source!r}")
         if topic and source != topic.get("source_pdf", "").strip():
             errors.append(f"line {line}: source PDF does not match catalog for {topic_id}")
-        if topic and row.get("topic_title", "").strip() != topic.get("topic_title", "").strip():
+        if topic and normalize_title(row.get("topic_title")) != normalize_title(topic.get("topic_title")):
             errors.append(f"line {line}: title does not match catalog for {topic_id}")
         raw_pages = row.get("candidate_start_pdf_pages", "").strip()
         pages = []
@@ -63,7 +72,6 @@ def validate_rows(rows, catalog_rows, known_pdfs):
     missing = sorted(set(expected) - seen)
     for topic_id in missing:
         errors.append(f"missing candidate row for catalog topic {topic_id}")
-    extra = sorted(seen - set(expected))
     return errors
 
 
