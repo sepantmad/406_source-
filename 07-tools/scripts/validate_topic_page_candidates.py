@@ -22,7 +22,7 @@ def normalize_title(value):
     value = value.replace("\u200c", "").replace("\u200f", "").replace("\u0640", "")
     value = "".join(ch for ch in value if unicodedata.category(ch) != "Mn")
     value = value.translate(str.maketrans({"ي": "ی", "ك": "ک", "ۀ": "ه", "ة": "ه"}))
-    return " ".join(value.split())
+    return re.sub(r"[\\W_]+", "", value, flags=re.UNICODE).lower()
 
 
 def validate_rows(rows, catalog_rows, known_pdfs):
