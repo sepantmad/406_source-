@@ -1,7 +1,7 @@
 """Extract conservative PDF body-page candidates for curriculum topics.
 
-The output is discovery data only. No page range is considered verified until
-a human checks the corresponding PDF pages visually.
+Only title occurrences near the beginning of a page are retained. This is
+discovery data, never proof of a chapter boundary; visual review is required.
 """
 import csv
 import re
@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "03-topic-maps/topic-catalog.csv"
 OUTPUT = ROOT / "03-topic-maps/topic-page-candidates.csv"
 MIN_BODY_PAGE = 9
+HEADING_WINDOW = 700
+MAX_TITLE_OFFSET = 420
 
 
 def normalize(value):
@@ -46,8 +48,11 @@ def locate_topics(pdf_path, topics, reader_factory=None):
             for page_number, text in enumerate(page_texts, start=1):
                 if page_number < MIN_BODY_PAGE:
                     continue
-                normalized_page = normalize(text)
-                if title in normalized_page:
+                # Chapter/lesson headings normally occur near the page top.
+                # Ignore ordinary body mentions later in the extracted text.
+                heading_text = normalize(text[:HEADING_WINDOW])
+                offset = heading_text.find(title)
+                if 0 <= offset <= MAX_TITLE_OFFSET:
                     hits.append((page_number, " ".join(text.split())[:360]))
         results.append({
             "topic_id": topic["topic_id"],
@@ -58,9 +63,9 @@ def locate_topics(pdf_path, topics, reader_factory=None):
             "evidence_excerpt": hits[0][1] if len(hits) == 1 else "",
             "verification_status": "needs_visual_review",
             "notes": (
-                "No exact normalized title match in extracted body text."
+                "No title occurrence near the beginning of a body page; inspect manually."
                 if not hits else
-                "Text match is a candidate only; inspect the PDF page image before accepting."
+                "Heading-position text candidate only; inspect the PDF page image before accepting."
             ),
         })
     return results, len(page_texts)
@@ -95,7 +100,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     matched = sum(int(row["match_count"]) > 0 for row in rows)
-    print(f"Generated {len(rows)} page candidates; {matched} topics have at least one text match.")
+    print(f"Generated {len(rows)} conservative page candidates; {matched} topics have at least one heading-position match.")
     print("All candidates remain needs_visual_review; no page range was verified.")
     for filename, summary in totals.items():
         print(f"{filename}: {summary['matched']}/{summary['topics']} topics matched; {summary['pages']} PDF pages.")
